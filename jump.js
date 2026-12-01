@@ -3,8 +3,8 @@
 // @match        https://casino.soliumbra.com/sky
 // @grant        none
 // @version      1.0.0
-// @updateURL    https://raw.githubusercontent.com/hellpot/jump/main/jump.js
-// @downloadURL  https://raw.githubusercontent.com/hellpot/jump/main/jump.js
+// @updateURL    https://raw.githubusercontent.com/hellpot/jump/refs/heads/master/jump.js
+// @downloadURL  https://raw.githubusercontent.com/hellpot/jump/refs/heads/master/jump.js
 // ==/UserScript==
 
 (function() {
