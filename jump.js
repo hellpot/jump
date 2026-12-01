@@ -2,10 +2,11 @@
 // @name         动态基准连击监控 (超出区间预警版)
 // @match        https://casino.soliumbra.com/sky
 // @grant        none
-// @version      1.0.0
+// @version      1.0.1
 // @updateURL    https://raw.githubusercontent.com/hellpot/jump/refs/heads/master/jump.js
 // @downloadURL  https://raw.githubusercontent.com/hellpot/jump/refs/heads/master/jump.js
 // ==/UserScript==
+
 
 (function() {
     'use strict';
@@ -132,7 +133,8 @@
         return streak;
     }
 
-    function extractStreakLengths(records, threshold) {
+    // 👈 修复：新增 excludeTail 参数，统计基准时排除未完成的连击
+    function extractStreakLengths(records, threshold, excludeTail = false) {
         const lengths = [];
         let tempCount = 0;
         for (const val of records) {
@@ -145,7 +147,10 @@
                 }
             }
         }
-        if (tempCount > 0) lengths.push(tempCount);
+        // 如果 excludeTail 为 false，才把末尾未闭合的连击计入
+        if (tempCount > 0 && !excludeTail) {
+            lengths.push(tempCount);
+        }
         return lengths;
     }
 
@@ -194,7 +199,10 @@
 
     function calculateTrackerStats(tracker) {
         const recentRecords = allRawRecords.slice(-CONFIG.SAMPLE_SIZE);
-        const streakLengths = extractStreakLengths(recentRecords, tracker.threshold);
+        
+        // 👈 修复：传入 true，排除末尾未完成的连击，防止区间上限被当前连击拉高
+        const streakLengths = extractStreakLengths(recentRecords, tracker.threshold, true);
+        
         const isEnough = streakLengths.length >= CONFIG.MIN_SAMPLES;
         
         if (!isEnough) {
@@ -234,7 +242,7 @@
     function updateTracker(tracker, val) {
         const stats = calculateTrackerStats(tracker);
         
-        // 👈 核心修改：预警线就是 90% 区间的上限
+        // 预警线就是 90% 区间的上限
         const warnLimit = stats.interval90.max;
 
         const currentStreak = getCurrentStreakFromDB(tracker.threshold);
@@ -284,7 +292,7 @@
         });
 
         observer.observe(el, { childList: true, subtree: true, characterData: true });
-        console.log(`✅ 已挂载监听，超出区间才预警逻辑已就绪...`);
+        console.log(`✅ 已挂载监听，修复后的统计逻辑已就绪...`);
     }
 
     createUI();
