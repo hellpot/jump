@@ -1,12 +1,9 @@
 // ==UserScript==
-// @name         动态基准连击监控 (超出区间预警版)
+// @name         动态基准连击监控 (修复区间漂移版)
 // @match        https://casino.soliumbra.com/sky
+// @version      1.0.2
 // @grant        none
-// @version      1.0.1
-// @updateURL    https://raw.githubusercontent.com/hellpot/jump/refs/heads/master/jump.js
-// @downloadURL  https://raw.githubusercontent.com/hellpot/jump/refs/heads/master/jump.js
 // ==/UserScript==
-
 
 (function() {
     'use strict';
